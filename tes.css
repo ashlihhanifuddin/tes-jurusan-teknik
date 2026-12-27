@@ -1,0 +1,99 @@
+/* Tes jurusan: satu soal satu layar, gambar besar di atas, kendali di bawah. */
+.pj-vis .sorot-isi { fill: #ffe08a; } .pj-vis .karat { stroke: #c07a3a; stroke-width: 4; }
+.pj-vis .jalan-lebar { stroke: #fff; stroke-width: 20; stroke-linecap: butt; } .pj-vis .raksasa { font-size: 34px; font-weight: 600; fill: var(--yellow); }
+.pj-vis .biru-isi { fill: var(--yellow); } .pj-vis .putih-teks { fill: #fff; } .pj-vis .titik { fill: var(--merah); stroke: none; } .pj-vis .titik-garis { stroke-dasharray: 2 4; stroke-width: 3; }
+.pj-vis .kabel { stroke-width: 1.5; } .pj-vis .papan { fill: #d5deef; } .pj-vis .tembus { fill: transparent; }
+.pj-vis .kosong.merah { fill: none; }
+.pj-vis .ts-ketuk { cursor: pointer; outline: none; }
+.pj-vis .ts-ketuk:focus-visible > :first-child { stroke: var(--ink); stroke-width: 3.5; }
+
+.ts { max-width: 760px; margin: 0 auto; }
+.ts-atas { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.ts-balik { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; background: #fff; border: var(--garis); color: var(--ink); cursor: pointer; }
+.ts-garis { position: relative; flex: 1; height: 12px; background: #fff; border: 1px solid var(--ink); } .ts-garis i { display: block; height: 100%; background: var(--yellow); transition: width 0.25s; }
+.ts-kartu { background: #fff; border: var(--garis); padding: clamp(16px, 3vw, 28px); }
+.ts h1 { font: 600 clamp(1.2rem, 3.4vw, 1.5rem)/1.35 Poppins, var(--font); margin: 18px 0 6px; outline: none; }
+.ts-j-gaya h1, .ts-j-mampu h1 { margin-top: 0; }
+.pj .ts-cara { color: var(--ink-2); margin: 0 0 16px; } .pj .ts-nama { font-weight: 600; color: var(--biru-teks); margin: 0 0 6px; }
+.ts-j-suka > .pj-vis { max-width: 620px; margin: 0 auto; }
+.ts-nilai { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ts-nilai button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; min-height: 92px; font: 500 0.9rem/1.25 var(--font); color: var(--ink); background: #fff; border: var(--garis); border-radius: 6px; cursor: pointer; }
+.ts-nilai svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.ts-nilai button[aria-pressed="true"] { background: var(--biru-pucat); box-shadow: inset 0 0 0 2px var(--yellow); }
+.ts-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; } .ts-dua b { display: block; margin-top: 10px; line-height: 1.35; }
+.ts input[type="range"] { width: 100%; height: 44px; accent-color: var(--yellow); cursor: pointer; }
+.ts-kendali { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 14px; }
+.ts-kendali button { min-height: 48px; min-width: 48px; padding: 0 18px; font: 600 1rem var(--font); color: var(--ink); background: var(--biru-pucat); border: var(--garis); border-radius: 6px; cursor: pointer; }
+.ts-kendali button[aria-pressed="true"] { background: var(--yellow); color: #fff; }
+.ts-kendali .ts-arah { font-size: 1.5rem; width: 64px; }
+.ts-atur { display: flex; align-items: center; gap: 6px; } .ts-atur button { font-size: 1.5rem; padding: 0; } .ts-atur output { min-width: 112px; text-align: center; font: 600 1.5rem Poppins, var(--font); } .ts-atur small { font: 500 0.95rem var(--font); }
+.ts-geser { flex: 1 0 100%; font-weight: 500; } .pj .ts-label { font-weight: 500; margin: 0; }
+.ts-aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ts-aksi :is(button, a), .ts-hasil :is(a.ts-utama, button.ts-tipis) { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; font: 600 1rem var(--font); border: var(--garis); border-radius: 6px; cursor: pointer; text-decoration: none; }
+.pj .ts-utama { background: var(--yellow); border-color: var(--yellow); color: #fff; } .pj .ts-utama:hover { background: var(--yellow-deep); } .ts-utama:disabled { background: #fff; border-color: var(--ink-3); color: #6a6a70; cursor: default; } .pj .ts-utama:disabled:hover { background: #fff; }
+.pj .ts-utama:disabled { background: #fff; border-color: var(--ink-3); color: #6a6a70; }
+.ts-tipis { background: #fff; color: var(--ink); } .ts-tipis:hover { background: var(--biru-kertas); }
+.ts :is(button, input, a):focus-visible, .ts-tawar :is(button, a):focus-visible { outline: 3px solid var(--feed); outline-offset: 2px; }
+.ts-buka { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+.ts:has(.ts-hasil) { max-width: 1080px; } .ts-hasil > h1 { font: 400 clamp(2.1rem, 6vw, 3.4rem)/1.1 var(--font-display); }
+.ts-tiga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 28px 0 36px; }
+.ts-tiga article { display: flex; flex-direction: column; background: #fff; border: var(--garis); } .ts-tiga .pj-vis { border: 0; border-bottom: var(--garis); }
+.ts-tiga article > div { flex: 1; display: flex; flex-direction: column; padding: 18px; font-size: 0.97rem; } .ts-tiga small { color: var(--biru-teks); font-weight: 600; font-size: 0.875rem; }
+.pj .ts-tiga h2, .ts-hasil section h2 { font: 600 1.2rem/1.35 Poppins, var(--font); margin: 4px 0 8px; } .ts-tiga ul { margin: 6px 0 12px; } .ts-tiga a, .pj .ts-belum { margin-top: auto; } .pj .ts-belum { color: #5c5c62; padding-top: 12px; }
+.ts-tiga p + .ts-utama { margin-top: auto; }
+.ts-batang > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; padding: 6px 0; } .pj .ts-batang dd { margin: 0; }
+.ts-lain { columns: 3; } .ts-hasil > .pj-lipat { margin-top: 20px; }
+
+/* Tawaran tes di halaman awal jurusan */
+.ts-tawar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: #fff; border: var(--garis); margin-bottom: 28px; } .ts-tawar[hidden] { display: none; }
+.ts-tawar > div { padding: clamp(18px, 3vw, 32px); align-self: center; } .ts-tawar .pj-vis { border: 0; border-left: var(--garis); height: 100%; }
+@media (max-width: 680px) {
+  .ts-buka, .ts-tawar, .ts-tiga { grid-template-columns: minmax(0, 1fr); } .ts-lain { columns: 1; }
+  .ts-tawar .pj-vis { order: -1; border-left: 0; border-bottom: var(--garis); height: auto; }
+  .ts-nilai { gap: 5px; } .ts-nilai button { font-size: 0.8rem; min-height: 84px; padding: 8px 2px; } .ts-nilai svg { width: 32px; height: 32px; }
+  .ts-dua { gap: 8px; font-size: 0.93rem; } .ts-kartu { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ts-garis i { transition: none; } }
+#pintu[hidden] { display: none; }
+.ts-alat > .pj-vis { max-width: min(560px, 62vh); margin: 0 auto; }
+@media (max-width: 680px) { .ts-alat > .pj-vis { max-width: none; } }
+.pj-vis .hitam { fill: #2b2f3a; stroke: none; } .pj-vis .merah-tebal { stroke: var(--merah); stroke-width: 4; } .pj-vis .jarum { stroke: var(--ink); stroke-width: 2.6; } .pj-vis .pintu { stroke: var(--merah); stroke-width: 5; stroke-linecap: butt; }
+.pj-vis .tembus-air { fill: rgb(120 178 245 / 0.42); stroke: none; } .pj-vis .redup { opacity: 0.35; } .pj-vis .lewat { pointer-events: none; opacity: 0.55; }
+.pj-vis .selang-tepi { stroke-width: 16; } .pj-vis .selang-isi { stroke: #fff; stroke-width: 12; } .pj-vis .selang-air { stroke: #78b2f5; stroke-width: 12; stroke-linecap: butt; }
+
+/* Soal menilai kalimat: sesuai gambar atau tidak */
+.ts-nyata { flex: 1 0 100%; display: grid; gap: 8px; } .ts-nyata > div { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--biru-garis); } .pj .ts-nyata p { margin: 0; }
+.ts-nyata .ts-kendali button, .ts-kendali .ts-nyata button { padding: 0 14px; } @media (max-width: 680px) { .ts-nyata > div { grid-template-columns: 1fr 1fr; } .ts-nyata p { grid-column: 1 / -1; } }
+.pj-vis .ts-ketuk.on > :first-child { stroke: var(--ink); stroke-width: 2.6; } .pj-vis .utuh { pointer-events: none; }
+
+/* Kenyamanan ketuk dan kejelasan keadaan */
+.crumb[hidden] { display: none !important; }
+.ts-garis u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); }
+.pj .ts-keluar { display: inline-flex; align-items: center; min-height: 44px; color: var(--biru-teks); font-weight: 500; }
+.ts :is(button, a, .ts-ketuk, .ts-luas) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .ts-alat svg { user-select: none; -webkit-user-select: none; }
+.pj-vis .ts-luas { fill: transparent; stroke: none; cursor: pointer; }
+@media (hover: hover) { .ts-nilai button:hover { background: var(--biru-kertas); } .ts-kendali button:not([aria-pressed="true"]):hover { background: var(--biru-garis); } .pj-vis .ts-ketuk:hover { opacity: 0.82; } }
+.ts button:active { background: var(--biru-pucat); } .pj .ts-utama:active { background: var(--yellow-deep); }
+.ts-judul { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; } .pj .ts-judul .ts-nama { margin: 0; }
+.ts-ulang { min-height: 44px; padding: 0 0 0 12px; font: 500 0.95rem var(--font); color: var(--biru-teks); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .ts-ulang[hidden] { display: none; }
+.ts .ts-ulang:active { background: none; }
+.ts-aksi .ts-pesan { flex: 1 0 100%; margin: 0; font-weight: 500; color: var(--bad); } .ts-pesan:empty { display: none; }
+.ts-kartu .ts-aksi { justify-content: flex-start; } .ts-lekat .ts-utama { min-width: 160px; }
+.ts-j-suka > .pj-vis + .ts-cara { margin: 18px 0 4px; } .ts-j-suka h1 { margin: 0 0 14px; text-wrap: balance; } .ts-sisi { margin-top: 18px; }
+.ts-dua .pj-vis text { font-size: 18px; }
+.ts-tawar h2 { text-wrap: balance; margin-bottom: 10px; }
+.ts-tanya { max-width: 440px; width: calc(100% - 32px); margin: auto; padding: 24px; border: var(--garis); background: #fff; color: var(--ink); } .ts-tanya::backdrop { background: rgb(17 17 19 / 0.55); }
+.pj .ts-tanya h2 { font: 600 1.2rem/1.35 Poppins, var(--font); margin: 0 0 8px; }
+@media (max-width: 680px) {
+  html:has(.ts-lekat) { scroll-padding-bottom: 96px; }
+  .ts-atas { gap: 10px; }
+  .ts-j-suka > .pj-vis, .ts-alat > .pj-vis { width: calc(100% + 28px); margin-inline: -14px; border-inline: 0; }
+  .ts-j-suka > .pj-vis { margin-top: -14px; border-top: 0; }
+  .ts-j-suka h1 { min-height: 2.7em; } .ts-nilai { gap: 8px; } .ts-nilai button { min-height: 92px; } .ts-kartu { min-height: 0; }
+  .ts-sisi button { font-size: 0.8rem; }
+  .ts-lekat { position: sticky; bottom: 0; z-index: 5; margin: 16px -14px -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); flex-wrap: wrap; gap: 8px; }
+  .ts-lekat button { flex: 1 1 0; padding: 0 12px; } .ts-lekat .ts-utama { flex-grow: 1.4; min-width: 0; }
+  .ts-tawar .ts-aksi > *, .ts-buka .ts-aksi > *, .ts-tanya .ts-aksi > * { flex: 1 1 100%; } .ts-buka { gap: 6px; }
+}
+.ts-cerita { display: block; font: 400 1.05rem/1.55 var(--font); margin-bottom: 8px; } .ts-j-gaya h1 { text-wrap: balance; }
+@media (max-width: 680px) { .ts-j-suka h1 { font-size: 1.1rem; } }
