@@ -1,0 +1,99 @@
+/* Tampilan tes eksplorasi jurusan. Semua aturan berada di bawah #tes, jadi halaman jurusan tidak ikut berubah.
+   Dimuat setelah tes.css. Merah pada gambar soal tetap hanya untuk hal yang ditanyakan. */
+body:has(#tes) { background: #eaf2ff; }
+#tes { --garis: 0 solid transparent; --tinta: #0f2553; --ink: #0f2553; --ink-2: #42557f; --line: #d7e3f8; --kuning: #ffc93c; --judul: "Bricolage Grotesque", Poppins, var(--font); color: var(--ink); }
+#tes ::selection { background: var(--kuning); }
+#tes small { color: #52648c; }
+
+/* Garis kemajuan */
+#tes .ts-balik { border-radius: 50%; background: #fff; color: var(--tinta); } #tes .ts-balik:hover { background: var(--tinta); color: #fff; }
+#tes .ts-garis { height: 14px; border: 0; border-radius: 7px; background: #c7dafa; overflow: hidden; }
+#tes .ts-garis i { background: var(--kuning); border-radius: 7px; } #tes .ts-garis u { background: #eaf2ff; width: 2px; }
+
+/* Kartu soal */
+#tes .ts-kartu { border-radius: 24px; background: #fff; }
+#tes h1 { font: 600 clamp(1.25rem, 3.4vw, 1.6rem)/1.32 Poppins, var(--font); letter-spacing: -0.01em; text-wrap: balance; }
+#tes .ts-buka h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.05 var(--judul); letter-spacing: -0.025em; }
+#tes :is(button, .ts-utama, .ts-tipis) { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s; }
+#tes :is(.ts-aksi, .ts-hasil) :is(.ts-utama, .ts-tipis) { min-height: 52px; padding: 0 26px; border: 0; border-radius: 26px; }
+#tes .ts-tipis { background: #dbe9ff; } #tes .ts-tipis:hover { background: #c5dbff; }
+
+/* Typical performance: skala suka dan dua sisi */
+#tes .ts-nilai button { background: #eaf2ff; border-radius: 16px; } #tes .ts-nilai svg { stroke: var(--tinta); }
+#tes .ts-nilai button[aria-pressed="true"] { background: var(--kuning); box-shadow: none; }
+#tes .ts-dua > div { border-radius: 18px; overflow: hidden; }
+
+/* Maximum performance: gambar yang bisa diubah dan kendalinya */
+#tes .ts-kendali button { background: #dbe9ff; border-radius: 14px; } #tes .ts-kendali button[aria-pressed="true"] { background: #1554d1; color: #fff; }
+
+/* Gambar */
+#tes .pj-vis { stroke: #1d3f8a; background: #dcebff; border: 0; border-radius: 14px; }
+#tes .pj-vis .isi { fill: #bcd5ff; } #tes .pj-vis .gelap { fill: #7eaaff; } #tes .pj-vis :is(.helm, .sorot-isi) { fill: #ffc93c; }
+#tes .pj-vis .air { fill: #8ed1fb; } #tes .pj-vis .tanah { fill: #ecd6a6; } #tes .pj-vis .kertas { fill: #dcebff; } #tes .pj-vis .papan { fill: #c5d7f7; } #tes .pj-vis .merah-isi { fill: #ff9c86; } #tes .pj-vis .biru-isi { fill: #1554d1; }
+
+/* Benda bervolume di soal tantangan: warna dasar ditambah lapisan terang di atas dan gelap di samping */
+body .pj-vis .d3 { stroke: none; } .pj-vis .atas { fill: #fff; fill-opacity: 0.42; } .pj-vis .sisi { fill: #17336b; fill-opacity: 0.3; } .pj-vis .bibir { fill: #a3bfee; }
+.pj-vis .hijau { fill: #6cbd58; } .pj-vis .kayu { fill: #d39a5b; } .pj-vis .kulit { fill: #e9b48c; } .pj-vis .tua { fill: #3a5590; } #tes .pj-vis .tanah { fill: #d9ad74; }
+.pj-vis .bantaran { stroke: #d9ad74; stroke-linecap: butt; } .pj-vis .rumput-garis { stroke: #6cbd58; stroke-width: 5; stroke-linecap: butt; stroke-linejoin: miter; }
+.pj-vis .kilap { stroke: #fff; stroke-width: 3; opacity: 0.75; } #tes .pj-vis .selang-tepi { stroke: #2f62c4; } #tes .pj-vis .selang-isi { stroke: #8fb8ff; } #tes .pj-vis .sungai { stroke: #7cc6f7; }
+
+/* Hasil */
+#tes .ts-hasil > h1 { font: 700 clamp(2.2rem, 5.4vw, 3.8rem)/1.03 var(--judul); letter-spacing: -0.025em; }
+#tes .ts-hasil h2 { letter-spacing: -0.01em; }
+#tes .ts-tiga article { border-radius: 18px; overflow: hidden; background: #fff; } #tes .ts-tiga .pj-vis { border-radius: 0; }
+#tes .vs-satu { grid-template-columns: minmax(0, 1fr); }
+#tes .vs-satu article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; background: var(--kuning); }
+#tes .vs-satu article:first-child :is(small, p, li) { color: var(--tinta); } #tes .vs-satu article:first-child h2 { font: 700 clamp(1.6rem, 3.4vw, 2.3rem)/1.1 var(--judul); }
+#tes .vs-satu article:first-child > div { padding: 26px 30px; } #tes .vs-satu article:first-child .pj-vis { height: 100%; }
+#tes .pj-meter u { border-radius: 4px; border: 0; background: #d3e1f8; } #tes .pj-meter .on { background: #1554d1; }
+#tes :is(.pj-catatan, .pj-lipat) { border-radius: 18px; } #tes .pj-catatan { background: #dbe9ff; } #tes .pj-lipat { overflow: hidden; }
+#tes .ts-tanya { border-radius: 24px; }
+
+/* Gerak: tombol menanggapi tekanan, soal berganti cepat, hasil muncul berurutan */
+@media (prefers-reduced-motion: no-preference) {
+  #tes :is(button, .ts-utama, .ts-tipis):active { transform: scale(0.96); }
+  #tes .ts-kartu > :not(.ts-lekat) { animation: ts-masuk 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  #tes .ts-tiga article { animation: ts-naik 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; } #tes .ts-tiga article:nth-child(2) { animation-delay: 0.1s; } #tes .ts-tiga article:nth-child(3) { animation-delay: 0.17s; }
+}
+@keyframes ts-masuk { from { opacity: 0.6; transform: translateX(14px); } }
+@keyframes ts-naik { from { opacity: 0; transform: translateY(36px); } }
+
+@media (max-width: 680px) {
+  #tes .ts-tiga, #tes .vs-satu article:first-child { grid-template-columns: minmax(0, 1fr); } #tes .vs-satu article:first-child > div { padding: 20px; }
+  #tes .ts-kartu { border-radius: 20px; } #tes .ts-alat > .pj-vis { border-radius: 0; } #tes .ts-j-suka > .pj-vis { border-radius: 20px 20px 0 0; }
+  #tes .ts-lekat { border-top: 0; box-shadow: 0 -10px 20px -14px rgb(15 37 83 / 0.35); border-radius: 0 0 20px 20px; } #tes .ts-lekat :is(.ts-utama, .ts-tipis) { padding: 0 12px; }
+}
+
+/* Soal typical muat dalam satu layar: gambar mengisi sisa tinggi, tulisan dan tombol selalu terlihat. Soal maximum tidak ikut diatur */
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) { display: flex; flex-direction: column; height: 100dvh; min-height: 480px; }
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > footer, body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) .crumb { display: none; }
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > header { flex: none; }
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > main { flex: 1; min-height: 0; padding-block: 10px 12px; display: flex; flex-direction: column; }
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > main > :not(#tes, :has(#tes)) { flex: none; }
+body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > main > :has(> #tes) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tes:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+#tes:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) .ts-atas { flex: none; margin-bottom: 8px; }
+#tes :is(.ts-j-suka, .ts-j-gaya, .ts-j-muat) { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 14px; }
+#tes :is(.ts-j-suka, .ts-j-gaya) > * { flex: none; }
+#tes .ts-j-suka > .pj-vis { flex: 0 1 auto; min-height: 0; width: 100%; max-width: none; height: auto; margin: 0; aspect-ratio: 13 / 9; }
+#tes :is(.ts-j-suka, .ts-j-gaya) .ts-cara { margin: 10px 0 2px; font-size: 0.95rem; }
+#tes :is(.ts-j-suka, .ts-j-gaya) h1 { margin: 0 0 10px; min-height: 0; } #tes .ts-j-gaya h1 { margin-bottom: 0; } #tes .ts-j-gaya .ts-cara { margin: 2px 0 10px; }
+#tes :is(.ts-j-suka, .ts-j-gaya) .ts-nilai button { min-height: 76px; padding: 8px 4px; gap: 4px; justify-content: center; } #tes :is(.ts-j-suka, .ts-j-gaya) .ts-nilai svg { width: 34px; height: 34px; }
+#tes .ts-j-gaya .ts-dua { flex: 0 1 auto; grid-template-rows: minmax(0, 1fr); min-height: 0; } #tes .ts-j-gaya .ts-dua > div { display: flex; flex-direction: column; min-height: 0; }
+#tes .ts-j-gaya .ts-dua .pj-vis { flex: 0 1 auto; min-height: 0; width: 100%; height: auto; aspect-ratio: 13 / 9; } #tes .ts-j-gaya .ts-dua b { flex: none; } #tes .ts-j-gaya .ts-dua b { margin-top: 6px; } #tes .ts-j-gaya .ts-sisi { margin-top: 10px; }
+@media (max-width: 680px) {
+  #tes .ts-j-suka > .pj-vis { width: calc(100% + 28px); margin: -14px -14px 0; }
+}
+@media (max-height: 560px) { #tes :is(.ts-j-suka, .ts-j-gaya) .ts-nilai button { min-height: 60px; } #tes :is(.ts-j-suka, .ts-j-gaya) .ts-nilai svg { width: 24px; height: 24px; } }
+/* Pembuka bagian 1 dan halaman istirahatnya juga muat satu layar */
+#tes .ts-j-muat .ts-buka { min-height: 0; }
+#tes .ts-j-muat .pj-vis { max-height: calc(100dvh - 160px); }
+@media (max-width: 680px) {
+  #tes .ts-j-muat .ts-buka { flex: 0 1 auto; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  #tes .ts-j-muat .ts-buka > * { flex: none; }
+  #tes .ts-j-muat .ts-buka > .pj-vis { flex: 0 1 auto; min-height: 0; height: auto; margin: 0; }
+}
+/* Perintah menjawab soal tantangan: selalu terlihat jelas di atas gambar */
+#tes .ts-j-mampu .ts-cara { margin: 0 0 10px; }
+#tes .ts-perintah { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fff3cc; color: #0f2553; font-weight: 600; line-height: 1.4; }
+#tes .ts-perintah svg { flex: none; }

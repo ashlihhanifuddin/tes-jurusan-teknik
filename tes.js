@@ -1,4 +1,4 @@
-import { J, TEB, SOAL, GAYA } from './tes-data.js';
+import { J, TEB, SOAL, GAYA, ISTIRAHAT } from './tes-data.js';
 import { MAMPU } from './tes-soal.js';
 import { skor, sebutan } from './tes-skor.js';
 export function pasangTes() {
@@ -8,22 +8,24 @@ export function pasangTes() {
 
 const KUNCI = 'spt-tes-jurusan', VERSI = 3, akar = document.getElementById('tes');
 const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const vis = (g, k = '') => `<svg class="pj-vis ${k}" viewBox="0 0 320 180" aria-hidden="true">${g}</svg>`;
+const vis = (g, k = '') => `<svg class="pj-vis ${k}" viewBox="30 0 260 180" style="aspect-ratio:13/9" aria-hidden="true">${g}</svg>`;
 const rata = a => a.reduce((x, y) => x + y, 0) / a.length, kecil = s => s.replace(/^./, c => c.toLowerCase());
 // Dua soal dengan objek yang sama dijauhkan supaya jawabannya tidak saling mengikuti
 const URUT = SOAL.map((_, i) => i * 17 % SOAL.length);
-const JEDA = [0, 32, 24, 5, 48, 29]; // gambar halaman jeda sebelum tiap bagian tantangan
 const NS = SOAL.length + GAYA.length, NM = MAMPU.flatMap(m => m[2]).length;
 // Bagian 1 dipecah per 15 soal supaya ada waktu istirahat
-const suka = [...URUT.map(i => ({ j: 'suka', i })), ...GAYA.map((_, i) => ({ j: 'gaya', i }))].flatMap((l, k) => k && k % 15 === 0 ? [{ j: 'buka', judul: 'Istirahat sebentar', isi: `Sudah ${k} dari ${NS} soal di bagian ini. Jawabanmu tersimpan di perangkat ini, jadi boleh dilanjutkan nanti.`, g: SOAL[[0, 14, 38, 50][k / 15]].g, lanjut: true }, l] : [l]);
+const suka = [...URUT.map(i => ({ j: 'suka', i })), ...GAYA.map((_, i) => ({ j: 'gaya', i }))].flatMap((l, k) => k && k % 15 === 0 ? [{ j: 'buka', judul: 'Istirahat sebentar', isi: `Sudah ${k} dari ${NS} soal di bagian ini. Jawabanmu tersimpan di perangkat ini, jadi boleh dilanjutkan nanti.`, g: ISTIRAHAT[k / 15 - 1], lanjut: true }, l] : [l]);
 const LANGKAH = [
-  { j: 'buka', judul: 'Bagian 1: yang kamu suka', isi: `Ada ${NS} soal pendek. Tidak ada jawaban benar atau salah, jadi pilih yang paling mirip kamu.`, g: SOAL[0].g },
+  { j: 'buka', judul: 'Bagian 1: yang kamu suka', isi: `Ada ${NS} soal pendek. Tidak ada jawaban benar atau salah, jadi pilih yang paling mirip kamu.`, g: `<image href="${new URL('./tes-sampul.webp', import.meta.url).href}" x="30" y="0" width="260" height="180"/>` },
   ...suka,
   { j: 'buka', judul: 'Bagian 2: tantangan', isi: `Ada ${NM} soal dalam enam bagian. Kamu akan membaca grafik, memutar, menyusun, dan mengetuk gambar. Kali ini ada jawaban benarnya. Tidak ada hitungan waktu, dan kamu boleh menekan “Belum tahu”.`, g: SOAL[24].g, lompat: true },
-  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Mau istirahat dulu juga boleh, jawabanmu sudah tersimpan di perangkat ini.`, g: SOAL[JEDA[b]].g }] : []), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
+  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Mau istirahat dulu juga boleh, jawabanmu sudah tersimpan di perangkat ini.`, g: ISTIRAHAT[(b - 1) % 3] }] : []), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
 ];
 // Soal panjang: ceritanya huruf biasa, kalimat tanyanya tetap tebal
 const tanya = t => { const m = t.length > 80 && t.match(/^(.*[.!?]) (\S.*)$/); return m ? `<span class="ts-cerita">${e(m[1])}</span> ${e(m[2])}` : e(t); };
+// Keterangan ditulis biasa, perintah menjawab ditulis menonjol dengan gambar jari mengetuk
+const JARI = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14V6.5a1.5 1.5 0 0 1 3 0V12l5.2 1a2.2 2.2 0 0 1 1.8 2.5l-.6 3A3 3 0 0 1 15.500 21H12a3 3 0 0 1-2.300-1L6 15.600a1.400 1.400 0 0 1 2-2z"/><path d="M6.500 9A5 5 0 1 1 14.500 9"/></svg>';
+const perintah = c => { const [k, p] = c.split('|'); return `${k ? `<p class="ts-cara">${e(k)}</p>` : ''}<p class="ts-perintah">${JARI}<span>${e(p)}</span></p>`; };
 const SISI = ['Yang kiri', 'Lebih ke kiri', 'Sama saja', 'Lebih ke kanan', 'Yang kanan'];
 // Gambar kartu hasil: soal objek yang paling khas untuk tiap jurusan
 const KHAS = { mesin: 24, otomotif: 25, mekatronika: 24, dirgantara: 48, sipil: 30, industri: 50, arsitektur: 32, pwk: 47, lingkungan: 35, pengairan: 34, perkapalan: 36, kelautan: 37, elektro: 26, informatika: 28, komputer: 29, telekomunikasi: 27, biomedik: 44, fisika: 4, energi: 40, nuklir: 41, kimia: 43, perminyakan: 38, pertambangan: 38, geologi: 39, geofisika: 39, geomatika: 49, material: 42, pertanian: 45 };
@@ -54,13 +56,13 @@ function soal() {
   S.no = no; simpan();
   let isi;
   if (L.j === 'buka') isi = `<div class="ts-buka">${vis(L.g)}<div><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">${L.lanjut ? 'Lanjutkan' : 'Mulai bagian ini'}</button>${L.lompat ? '<button type="button" class="ts-tipis" data-a="lompat">Lewati, lihat hasilku</button>' : L.jeda || L.lanjut ? '<a class="ts-tipis" href="../">Istirahat dulu</a>' : ''}</div></div></div>`;
-  if (L.j === 'suka') { const v = S.a['s' + L.i]; isi = `${vis(SOAL[L.i].g)}<p class="ts-cara">Seberapa suka kamu melakukan ini?</p><h1>${e(SOAL[L.i].t)}</h1><div class="ts-nilai">${NILAI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${MUKA[k][0]}"/><path d="M11 12v2M21 12v2M${MUKA[k][1].slice(1)}"/></svg>${n}</button>`).join('')}</div>`; }
-  if (L.j === 'gaya') { const g = GAYA[L.i], v = S.a['g' + L.i]; isi = `<h1>Kamu lebih dekat ke sisi mana?</h1><p class="ts-cara">Ketuk satu pilihan di bawah gambar.</p><div class="ts-dua"><div>${vis(g.g[0])}<b>${e(g.t[0])}</b></div><div>${vis(g.g[1])}<b>${e(g.t[1])}</b></div></div><div class="ts-nilai ts-sisi">${SISI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="${[14, 10, 6, 10, 14][k]}" fill="${k === 2 ? '#fff' : k < 2 ? '#c9dafa' : '#ffe08a'}"/></svg>${n}</button>`).join('')}</div>`; }
+  if (L.j === 'suka') { const v = S.a['s' + L.i]; isi = `${vis(SOAL[L.i].g)}<p class="ts-cara">Seberapa suka kamu melakukan kegiatan ini?</p><h1>${e(SOAL[L.i].t)}</h1><div class="ts-nilai">${NILAI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${MUKA[k][0]}"/><path d="M11 12v2M21 12v2M${MUKA[k][1].slice(1)}"/></svg>${n}</button>`).join('')}</div>`; }
+  if (L.j === 'gaya') { const g = GAYA[L.i], v = S.a['g' + L.i]; isi = `<h1>Pilihan mana yang lebih sesuai dengan dirimu?</h1><p class="ts-cara">Ketuk satu pilihan di bawah gambar.</p><div class="ts-dua"><div>${vis(g.g[0])}<b>${e(g.t[0])}</b></div><div>${vis(g.g[1])}<b>${e(g.t[1])}</b></div></div><div class="ts-nilai ts-sisi">${SISI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="${[14, 10, 6, 10, 14][k]}" fill="${k === 2 ? '#fff' : k < 2 ? '#c9dafa' : '#ffe08a'}"/></svg>${n}</button>`).join('')}</div>`; }
   if (L.j === 'mampu') {
     const m = S.m[L.id] ||= { s: L.s.awal, ubah: false };
-    isi = `<div class="ts-judul"><p class="ts-nama">${L.nama} · soal ${L.ke} dari ${MAMPU[L.b][2].length}</p><button type="button" class="ts-ulang" data-a="ulang" hidden>Atur ulang</button></div><h1>${tanya(L.s.tanya)}</h1><p class="ts-cara">${e(L.s.cara)}</p><div class="ts-alat"></div><div class="ts-aksi ts-lekat"><p class="ts-pesan" role="status"></p><button type="button" class="ts-tipis" data-a="entah">Belum tahu</button><button type="button" class="ts-utama" data-a="kirim">${S.i === LANGKAH.length - 1 ? 'Lihat hasil' : 'Lanjut'}</button></div>`;
+    isi = `<div class="ts-judul"><p class="ts-nama">${L.nama} · soal ${L.ke} dari ${MAMPU[L.b][2].length}</p><button type="button" class="ts-ulang" data-a="ulang" hidden>Atur ulang</button></div><h1>${tanya(L.s.tanya)}</h1>${perintah(L.s.cara)}<div class="ts-alat"></div><div class="ts-aksi ts-lekat"><p class="ts-pesan" role="status"></p><button type="button" class="ts-tipis" data-a="entah">Belum tahu</button><button type="button" class="ts-utama" data-a="kirim">${S.i === LANGKAH.length - 1 ? 'Lihat hasil' : 'Lanjut'}</button></div>`;
   }
-  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}">${isi}</div>`;
+  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}${L.j === 'buka' && !L.jeda && !L.lompat ? ' ts-j-muat' : ''}">${isi}</div>`;
   if (L.j === 'mampu') alat(L);
 }
 function alat(L, fokus) {
@@ -132,25 +134,23 @@ function hitung(S) {
 }
 function hasil() {
   const { s, h, sebut } = hitung(S), dites = MAMPU.some(([k]) => S.m[k + 0] && 'b' in S.m[k + 0]);
-  const tiga = h.slice(0, 3).map(x => J.find(j => j.id === x.id)), kira = s.mampu, puncak = Math.max(...kira);
-  const seri = h.filter(x => h[0].skor - x.skor < .5).length;
-  const judul = { 'satu arah': `Jawabanmu paling mengarah ke ${tiga[0].lengkap}`, 'beberapa arah': `Ada ${seri === 2 ? 'dua' : 'tiga'} jurusan yang sama-sama dekat denganmu`, 'belum mengerucut': 'Jawabanmu belum menunjuk ke satu arah' }[sebut];
-  const jelas = { 'satu arah': 'Mulai dari jurusan pertama, lalu bandingkan dengan dua lainnya.', 'beberapa arah': 'Selisihnya tipis, jadi buka semuanya sebelum menentukan pilihan.', 'belum mengerucut': 'Itu wajar, apalagi kalau kamu belum banyak mencoba. Tiga jurusan ini bisa jadi awal untuk dijelajahi, lalu coba tesnya lagi nanti.' }[sebut];
+  const satu = J.find(j => j.id === h[0].id), kira = s.mampu, puncak = Math.max(...kira);
+  const judul = sebut === 'belum mengerucut' ? `Mulai jelajahi dari ${satu.lengkap}` : `Jawabanmu paling mengarah ke ${satu.lengkap}`;
+  const jelas = { 'satu arah': 'Dari 28 jurusan, jurusan ini paling cocok dengan jawabanmu.', 'beberapa arah': 'Dari 28 jurusan, jurusan ini paling cocok dengan jawabanmu. Selisihnya tipis dengan jurusan lain, jadi kamu tetap boleh melihat yang lain.', 'belum mengerucut': 'Jawabanmu belum menunjuk kuat ke satu jurusan, dan itu wajar. Jurusan ini paling mendekati, jadi bisa menjadi awal untuk dijelajahi.' }[sebut];
   const alasan = j => {
     const suka = SOAL.map((q, i) => ({ q, v: S.a['s' + i] ?? 0, w: j[q.b][q.d] * (q.b === 'objek' ? 2 : 1) })).filter(x => x.v >= 4 && x.w >= (x.q.b === 'objek' ? 4 : 3)).sort((a, b) => b.w * b.v - a.w * a.v).slice(0, 3);
-    const a = suka.length ? `<p>Kamu bilang suka:</p><ul>${suka.map(x => `<li>${e(kecil(x.q.t))}</li>`).join('')}</ul>` : '<p>Pola jawabanmu mirip dengan jurusan ini, walau belum ada kegiatannya yang kamu tandai suka.</p>';
+    const a = suka.length ? `<p>Kegiatan yang kamu sukai:</p><ul>${suka.map(x => `<li>${e(kecil(x.q.t))}</li>`).join('')}</ul>` : '<p>Pola jawabanmu mirip dengan jurusan ini, walau belum ada kegiatannya yang kamu tandai suka.</p>';
     if (!dites || !puncak) return a;
     const inti = j.mampu.map((w, i) => [w, i]).filter(x => x[0] === Math.max(...j.mampu)).map(x => x[1]);
     const kuat = inti.filter(i => kira[i] >= .6), latih = inti.filter(i => kira[i] < .6), nm = x => x.map(i => MAMPU[i][1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' dan $1');
     return a + `<p>${kuat.length ? `Kekuatanmu di bagian ${nm(kuat)} terpakai di sini. ` : ''}${latih.length ? `Bagian ${nm(latih)} bisa kamu latih dari sekarang.` : ''}</p>`;
   };
   const gb = j => vis(SOAL[KHAS[j.id]].g);
-  const ukuran = sebut === 'satu arah' ? ['Paling dekat', 'Bisa dibandingkan', 'Bisa dibandingkan'] : tiga.map((_, i) => sebut === 'beberapa arah' ? (i < seri ? 'Sama-sama dekat' : 'Bisa dibandingkan') : 'Untuk dijelajahi');
   akar.innerHTML = `<div class="ts-hasil"><p class="ts-nama">Hasil tesmu</p><h1>${e(judul)}</h1><p class="pj-isi">${jelas}</p>
-<div class="ts-tiga">${tiga.map((j, i) => `<article>${gb(j)}<div><small>${ukuran[i]}</small><h2>${e(j.lengkap)}</h2><p>${e(j.satu)}</p>${alasan(j)}${j.ada ? `<a class="ts-utama" href="../${j.id}/">Kenali jurusan ini</a>` : '<p class="ts-belum">Halaman lengkapnya belum tersedia.</p>'}</div></article>`).join('')}</div>
+<div class="ts-tiga vs-satu"><article>${gb(satu)}<div><small>${sebut === 'belum mengerucut' ? 'Untuk dijelajahi' : 'Paling cocok'}</small><h2>${e(satu.lengkap)}</h2><p>${e(satu.satu)}</p>${alasan(satu)}${satu.ada ? `<a class="ts-utama" href="../${satu.id}/">Kenali jurusan ini</a>` : '<p class="ts-belum">Halaman lengkapnya belum tersedia.</p>'}</div></article></div>
 <section><h2>Bagian tantangan</h2>${dites ? `<p>Tiap bagian hanya 10 soal, jadi ini gambaran kasar dan bukan ukuran kepintaran.</p><dl class="ts-batang">${MAMPU.map(([, n], i) => `<div><dt>${n}</dt><dd><span class="pj-meter" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<u${k < kira[i] * 10 - .01 ? ' class="on"' : ''}></u>`).join('')}</span> ${Math.round(kira[i] * 10)} dari 10</dd></div>`).join('')}</dl>` : '<p>Kamu melewati bagian ini, jadi hasilnya hanya dari yang kamu suka.</p><button type="button" class="ts-tipis" data-a="kerjakan">Kerjakan bagian tantangan</button>'}</section>
 <section class="pj-catatan"><h2>Cara membaca hasil ini</h2><p>Hasil ini saran untuk mulai menjelajah, bukan keputusan. Tes ini masih percobaan dan belum diperiksa psikolog. Jurusan yang tidak muncul tetap boleh kamu pilih.</p></section>
-<details class="pj-lipat"><summary><b>Lihat 25 jurusan lainnya</b></summary><div><p>Diurutkan menurut abjad.</p><ul class="ts-lain">${J.filter(j => !tiga.includes(j)).sort((a, b) => a.nama.localeCompare(b.nama)).map(j => `<li>${j.ada ? `<a href="../${j.id}/">${e(j.lengkap)}</a>` : e(j.lengkap)}</li>`).join('')}</ul></div></details>
+<details class="pj-lipat"><summary><b>Lihat 27 jurusan lainnya</b></summary><div><p>Diurutkan menurut abjad.</p><ul class="ts-lain">${J.filter(j => j !== satu).sort((a, b) => a.nama.localeCompare(b.nama)).map(j => `<li>${j.ada ? `<a href="../${j.id}/">${e(j.lengkap)}</a>` : e(j.lengkap)}</li>`).join('')}</ul></div></details>
 <div class="ts-aksi"><a class="ts-utama" href="../">Buka halaman jurusan</a><button type="button" class="ts-tipis" data-a="baru">Ulangi tes</button></div>
 <dialog class="ts-tanya" aria-labelledby="ts-tanya"><h2 id="ts-tanya">Hapus jawaban dan ulangi tes?</h2><p>Hasil yang sekarang ikut terhapus dan tidak bisa dikembalikan.</p><div class="ts-aksi"><button type="button" class="ts-tipis" data-a="batal" autofocus>Simpan hasil ini</button><button type="button" class="ts-utama" data-a="hapus">Hapus dan ulangi</button></div></dialog></div>`;
 }
