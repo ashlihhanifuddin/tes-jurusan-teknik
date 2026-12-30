@@ -6,7 +6,7 @@ export function pasangTes() {
 
 
 
-const KUNCI = 'spt-tes-jurusan', VERSI = 3, akar = document.getElementById('tes');
+const KUNCI = 'spt-tes-jurusan', VERSI = 4, akar = document.getElementById('tes');
 const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const vis = (g, k = '') => `<svg class="pj-vis ${k}" viewBox="30 0 260 180" style="aspect-ratio:13/9" aria-hidden="true">${g}</svg>`;
 const rata = a => a.reduce((x, y) => x + y, 0) / a.length, kecil = s => s.replace(/^./, c => c.toLowerCase());
@@ -15,11 +15,23 @@ const URUT = SOAL.map((_, i) => i * 17 % SOAL.length);
 const NS = SOAL.length + GAYA.length, NM = MAMPU.flatMap(m => m[2]).length;
 // Bagian 1 dipecah per 15 soal supaya ada waktu istirahat
 const suka = [...URUT.map(i => ({ j: 'suka', i })), ...GAYA.map((_, i) => ({ j: 'gaya', i }))].flatMap((l, k) => k && k % 15 === 0 ? [{ j: 'buka', judul: 'Istirahat sebentar', isi: `Sudah ${k} dari ${NS} soal di bagian ini. Jawabanmu tersimpan di perangkat ini, jadi boleh dilanjutkan nanti.`, g: ISTIRAHAT[k / 15 - 1], lanjut: true }, l] : [l]);
+// Halaman "Cara mengerjakan": videonya dibuat oleh tools/bangun-petunjuk.mjs. Tulisannya memuat inti petunjuk yang sama
+const CARA = {
+  suka: 'Lihat gambarnya, lalu ketuk pilihan yang paling relevan denganmu. Soal berikutnya muncul sendiri.',
+  angka: 'Baca angka di gambar, ketuk jawabanmu, lalu tekan Lanjut. Ada juga soal yang dijawab dengan tombol kurang dan tambah.',
+  ruang: 'Bayangkan bentuk dan arahnya. Kamu akan memilih gambar, mewarnai kotak, atau memutar pipa dengan mengetuknya.',
+  mekanik: 'Tentukan apa yang akan terjadi, lalu ketuk hurufnya. Ada juga benda yang bisa dipindahkan dengan mengetuknya.',
+  logika: 'Cocokkan setiap syaratnya. Untuk soal urutan, ketuk dari yang paling dulu.',
+  teliti: 'Periksa gambarnya satu per satu. Jawabannya boleh lebih dari satu jika perintahnya berkata begitu.',
+  digital: 'Baca aturan di soal sampai selesai, lalu ketuk jawabanmu. Semua aturannya sudah tertulis.'
+};
+const cara = (k, n) => ({ j: 'buka', video: k, judul: 'Cara mengerjakan', bagian: n, isi: CARA[k] });
 const LANGKAH = [
   { j: 'buka', judul: 'Bagian 1: yang kamu suka', isi: `Ada ${NS} soal pendek. Tidak ada jawaban benar atau salah, jadi pilih yang paling mirip kamu.`, g: `<image href="${new URL('./tes-sampul.webp', import.meta.url).href}" x="30" y="0" width="260" height="180"/>` },
+  cara('suka', 'Bagian 1: yang kamu suka'),
   ...suka,
   { j: 'buka', judul: 'Bagian 2: tantangan', isi: `Ada ${NM} soal dalam enam bagian. Kamu akan membaca grafik, memutar, menyusun, dan mengetuk gambar. Kali ini ada jawaban benarnya. Tidak ada hitungan waktu, dan kamu boleh menekan “Belum tahu”.`, g: SOAL[24].g, lompat: true },
-  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Mau istirahat dulu juga boleh, jawabanmu sudah tersimpan di perangkat ini.`, g: ISTIRAHAT[(b - 1) % 3] }] : []), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
+  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Mau istirahat dulu juga boleh, jawabanmu sudah tersimpan di perangkat ini.`, g: ISTIRAHAT[(b - 1) % 3] }] : []), cara(k, n), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
 ];
 // Soal panjang: ceritanya huruf biasa, kalimat tanyanya tetap tebal
 const tanya = t => { const m = t.length > 80 && t.match(/^(.*[.!?]) (\S.*)$/); return m ? `<span class="ts-cerita">${e(m[1])}</span> ${e(m[2])}` : e(t); };
@@ -35,6 +47,8 @@ const MUKA = [['#f3b3a8', 'M9 24q7-8 14 0'], ['#f6d3cb', 'M9 23q7-4 14 0'], ['#f
 let S;
 const baru = () => ({ v: VERSI, i: 0, a: {}, m: {}, selesai: false });
 try { S = JSON.parse(localStorage.getItem(KUNCI)); } catch { /* data rusak: mulai baru */ }
+// Versi 3 belum punya halaman video: geser letaknya, jawabannya tetap
+if (S && S.v === 3) { const lama = LANGKAH.map((l, i) => l.video ? -1 : i).filter(i => i >= 0); S.i = lama[Math.min(S.i, lama.length - 1)]; S.v = VERSI; }
 if (!S || S.v !== VERSI) S = baru();
 S.i = Math.min(S.i, LANGKAH.length - 1);
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch { /* mode privat: tes tetap jalan */ } };
@@ -55,15 +69,21 @@ function soal() {
   const atas = `<div class="ts-atas">${S.i ? `<button type="button" class="ts-balik" data-a="mundur" aria-label="Soal sebelumnya">${PANAH}</button>` : `<a class="ts-balik" href="../" aria-label="Kembali ke halaman jurusan">${PANAH}</a>`}<div class="ts-garis" role="progressbar" aria-label="Kemajuan tes" aria-valuemin="0" aria-valuemax="${nSoal}" aria-valuenow="${no}" aria-valuetext="Soal ${no} dari ${nSoal}"><i style="width:${no / nSoal * 100}%"></i>${MAMPU.map((_, b) => `<u style="left:${(NS + b * 10) / nSoal * 100}%"></u>`).join('')}</div><span>${no} / ${nSoal}</span>${S.i ? '<a class="ts-keluar" href="../">Keluar</a>' : ''}</div>`;
   S.no = no; simpan();
   let isi;
-  if (L.j === 'buka') isi = `<div class="ts-buka">${vis(L.g)}<div><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">${L.lanjut ? 'Lanjutkan' : 'Mulai bagian ini'}</button>${L.lompat ? '<button type="button" class="ts-tipis" data-a="lompat">Lewati, lihat hasilku</button>' : L.jeda || L.lanjut ? '<a class="ts-tipis" href="../">Istirahat dulu</a>' : ''}</div></div></div>`;
+  if (L.video) { const u = x => new URL(`./petunjuk-${L.video}.${x}`, import.meta.url).href, diam = matchMedia('(prefers-reduced-motion: reduce)').matches; isi = `<div class="ts-buka ts-video"><video src="${u('mp4')}" poster="${u('jpg')}" width="720" height="${L.video === 'suka' ? 720 : 900}" controls playsinline${diam ? '' : ' data-putar'} preload="auto" aria-label="Video cara mengerjakan, dengan suara dan tulisan."></video><div><p class="ts-nama">${L.bagian}</p><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">Mulai mengerjakan</button><button type="button" class="ts-tipis" data-a="suara" hidden>Nyalakan suara</button></div></div></div>`; }
+  else if (L.j === 'buka') isi = `<div class="ts-buka">${vis(L.g)}<div><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">${L.lanjut ? 'Lanjutkan' : 'Mulai bagian ini'}</button>${L.lompat ? '<button type="button" class="ts-tipis" data-a="lompat">Lewati, lihat hasilku</button>' : L.jeda || L.lanjut ? '<a class="ts-tipis" href="../">Istirahat dulu</a>' : ''}</div></div></div>`;
   if (L.j === 'suka') { const v = S.a['s' + L.i]; isi = `${vis(SOAL[L.i].g)}<p class="ts-cara">Seberapa suka kamu melakukan kegiatan ini?</p><h1>${e(SOAL[L.i].t)}</h1><div class="ts-nilai">${NILAI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${MUKA[k][0]}"/><path d="M11 12v2M21 12v2M${MUKA[k][1].slice(1)}"/></svg>${n}</button>`).join('')}</div>`; }
   if (L.j === 'gaya') { const g = GAYA[L.i], v = S.a['g' + L.i]; isi = `<h1>Pilihan mana yang lebih sesuai dengan dirimu?</h1><p class="ts-cara">Ketuk satu pilihan di bawah gambar.</p><div class="ts-dua"><div>${vis(g.g[0])}<b>${e(g.t[0])}</b></div><div>${vis(g.g[1])}<b>${e(g.t[1])}</b></div></div><div class="ts-nilai ts-sisi">${SISI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="${[14, 10, 6, 10, 14][k]}" fill="${k === 2 ? '#fff' : k < 2 ? '#c9dafa' : '#ffe08a'}"/></svg>${n}</button>`).join('')}</div>`; }
   if (L.j === 'mampu') {
     const m = S.m[L.id] ||= { s: L.s.awal, ubah: false };
     isi = `<div class="ts-judul"><p class="ts-nama">${L.nama} · soal ${L.ke} dari ${MAMPU[L.b][2].length}</p><button type="button" class="ts-ulang" data-a="ulang" hidden>Atur ulang</button></div><h1>${tanya(L.s.tanya)}</h1>${perintah(L.s.cara)}<div class="ts-alat"></div><div class="ts-aksi ts-lekat"><p class="ts-pesan" role="status"></p><button type="button" class="ts-tipis" data-a="entah">Belum tahu</button><button type="button" class="ts-utama" data-a="kirim">${S.i === LANGKAH.length - 1 ? 'Lihat hasil' : 'Lanjut'}</button></div>`;
   }
-  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}${L.j === 'buka' && !L.jeda && !L.lompat ? ' ts-j-muat' : ''}">${isi}</div>`;
+  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}${L.j === 'buka' && !L.jeda && !L.lompat && (!L.video || L.video === 'suka') ? ' ts-j-muat' : ''}">${isi}</div>`;
   if (L.j === 'mampu') alat(L);
+  putar(akar.querySelector('video[data-putar]'));
+}
+// Peramban boleh menolak suara sebelum halaman disentuh. Kalau ditolak, video berputar tanpa suara dan tombol "Nyalakan suara" muncul
+function putar(v) {
+  v?.play().catch(x => { if (x.name !== 'NotAllowedError' || !v.isConnected) return; v.muted = true; akar.querySelector('[data-a=suara]').hidden = false; v.play().catch(() => {}); v.addEventListener('volumechange', () => { if (!v.muted) akar.querySelector('[data-a=suara]')?.setAttribute('hidden', ''); }); });
 }
 function alat(L, fokus) {
   const m = S.m[L.id], q = L.s, k = akar.querySelector('.ts-alat');
@@ -112,6 +132,7 @@ akar.addEventListener('click', ev => {
   }
   if (b.dataset.k) { if (b.dataset.k !== 'geser') jalankan(b.dataset.k); return; }
   clearTimeout(tunda);
+  if (a === 'suara') { const v = akar.querySelector('video'); v.muted = false; v.currentTime = 0; v.play(); b.hidden = true; }
   if (a === 'maju') maju();
   if (a === 'mundur') { S.i--; simpan(); tampil(true); }
   if (a === 'kirim') { const x = kurang(L); if (x) { akar.querySelector('.ts-pesan').textContent = x; return; } S.m[L.id].b = L.s.cek(S.m[L.id].s); maju(); }

@@ -48,7 +48,7 @@ export function pasangAwal() {
 (function(){var k='spt-tes-jurusan',t=document.getElementById('tawar'),p=document.getElementById('pintu'),h=t.querySelector('h2'),s=null,l=false;
 try{s=JSON.parse(localStorage.getItem(k));l=localStorage.getItem(k+'-lewati')==='1'}catch(e){}
 var m=t.querySelector('.ts-utama'),w=t.querySelector('.ts-tipis'),i=t.querySelector('p');
-if(s&&s.v!==3)s=null;
+if(s&&s.v!==3&&s.v!==4)s=null;
 if(s&&s.selesai){h.textContent='Kamu sudah mengerjakan tes';i.textContent='Lihat lagi jurusan yang disarankan untukmu.';m.textContent='Lihat hasilku';w.hidden=true;return}
 if(s&&s.i){h.textContent='Tesmu belum selesai';i.textContent=(s.no?'Sudah sampai soal '+s.no+' dari 120. ':'')+'Jawabanmu masih tersimpan di perangkat ini.';m.textContent='Lanjutkan tes'}
 if(l){w.hidden=true;return}
