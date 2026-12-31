@@ -31,7 +31,7 @@ const LANGKAH = [
   cara('suka', 'Bagian 1: yang kamu suka'),
   ...suka,
   { j: 'buka', judul: 'Bagian 2: tantangan', isi: `Ada ${NM} soal dalam enam bagian. Kamu akan membaca grafik, memutar, menyusun, dan mengetuk gambar. Kali ini ada jawaban benarnya. Tidak ada hitungan waktu, dan kamu boleh menekan “Belum tahu”.`, g: SOAL[24].g, lompat: true },
-  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Mau istirahat dulu juga boleh, jawabanmu sudah tersimpan di perangkat ini.`, g: ISTIRAHAT[(b - 1) % 3] }] : []), cara(k, n), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
+  ...MAMPU.flatMap(([k, n, q], b) => [...(b ? [{ j: 'buka', jeda: true, judul: `Berikutnya: ${n.toLowerCase()}`, isi: `Tersisa ${NM - b * 10} soal. Kamu boleh beristirahat dulu. Jawabanmu sudah tersimpan di perangkat ini.`, g: ISTIRAHAT[(b - 1) % 3] }] : []), cara(k, n), ...q.map((s, i) => ({ j: 'mampu', id: k + i, nama: n, s, ke: i + 1, b }))])
 ];
 // Soal panjang: ceritanya huruf biasa, kalimat tanyanya tetap tebal
 const tanya = t => { const m = t.length > 80 && t.match(/^(.*[.!?]) (\S.*)$/); return m ? `<span class="ts-cerita">${e(m[1])}</span> ${e(m[2])}` : e(t); };
