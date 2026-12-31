@@ -27,7 +27,7 @@ const CARA = {
 };
 const cara = (k, n) => ({ j: 'buka', video: k, judul: 'Cara mengerjakan', bagian: n, isi: CARA[k] });
 const LANGKAH = [
-  { j: 'buka', judul: 'Bagian 1: yang kamu suka', isi: `Ada ${NS} soal pendek. Tidak ada jawaban benar atau salah, jadi pilih yang paling mirip kamu.`, g: `<image href="${new URL('./tes-sampul.webp', import.meta.url).href}" x="30" y="0" width="260" height="180"/>` },
+  { j: 'buka', awal: true, judul: 'Bagian&nbsp;1: yang kamu suka', isi: `Ada ${NS} soal pendek. Tidak ada jawaban benar atau salah, jadi pilih yang paling relevan denganmu.`, g: `<image href="${new URL('./tes-sampul.webp', import.meta.url).href}" x="30" y="0" width="260" height="180"/>` },
   cara('suka', 'Bagian 1: yang kamu suka'),
   ...suka,
   { j: 'buka', judul: 'Bagian 2: tantangan', isi: `Ada ${NM} soal dalam enam bagian. Kamu akan membaca grafik, memutar, menyusun, dan mengetuk gambar. Kali ini ada jawaban benarnya. Tidak ada hitungan waktu, dan kamu boleh menekan “Belum tahu”.`, g: SOAL[24].g, lompat: true },
@@ -70,14 +70,14 @@ function soal() {
   S.no = no; simpan();
   let isi;
   if (L.video) { const u = x => new URL(`./petunjuk-${L.video}.${x}`, import.meta.url).href, diam = matchMedia('(prefers-reduced-motion: reduce)').matches; isi = `<div class="ts-buka ts-video"><video src="${u('mp4')}" poster="${u('jpg')}" width="720" height="${L.video === 'suka' ? 720 : 900}" controls playsinline${diam ? '' : ' data-putar'} preload="auto" aria-label="Video cara mengerjakan, dengan suara dan tulisan."></video><div><p class="ts-nama">${L.bagian}</p><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">Mulai mengerjakan</button><button type="button" class="ts-tipis" data-a="suara" hidden>Nyalakan suara</button></div></div></div>`; }
-  else if (L.j === 'buka') isi = `<div class="ts-buka">${vis(L.g)}<div><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">${L.lanjut ? 'Lanjutkan' : 'Mulai bagian ini'}</button>${L.lompat ? '<button type="button" class="ts-tipis" data-a="lompat">Lewati, lihat hasilku</button>' : L.jeda || L.lanjut ? '<a class="ts-tipis" href="../">Istirahat dulu</a>' : ''}</div></div></div>`;
+  else if (L.j === 'buka') isi = `<div class="ts-buka">${(L.awal ? vis(L.g).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') : vis(L.g))}<div><h1>${L.judul}</h1><p>${L.isi}</p><div class="ts-aksi"><button type="button" class="ts-utama" data-a="maju">${L.lanjut ? 'Lanjutkan' : 'Mulai bagian ini'}</button>${L.lompat ? '<button type="button" class="ts-tipis" data-a="lompat">Lewati, lihat hasilku</button>' : L.jeda || L.lanjut ? '<a class="ts-tipis" href="../">Istirahat dulu</a>' : ''}</div></div></div>`;
   if (L.j === 'suka') { const v = S.a['s' + L.i]; isi = `${vis(SOAL[L.i].g)}<p class="ts-cara">Seberapa suka kamu melakukan kegiatan ini?</p><h1>${e(SOAL[L.i].t)}</h1><div class="ts-nilai">${NILAI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${MUKA[k][0]}"/><path d="M11 12v2M21 12v2M${MUKA[k][1].slice(1)}"/></svg>${n}</button>`).join('')}</div>`; }
   if (L.j === 'gaya') { const g = GAYA[L.i], v = S.a['g' + L.i]; isi = `<h1>Pilihan mana yang lebih sesuai dengan dirimu?</h1><p class="ts-cara">Ketuk satu pilihan di bawah gambar.</p><div class="ts-dua"><div>${vis(g.g[0])}<b>${e(g.t[0])}</b></div><div>${vis(g.g[1])}<b>${e(g.t[1])}</b></div></div><div class="ts-nilai ts-sisi">${SISI.map((n, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${v === k + 1}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="${[14, 10, 6, 10, 14][k]}" fill="${k === 2 ? '#fff' : k < 2 ? '#c9dafa' : '#ffe08a'}"/></svg>${n}</button>`).join('')}</div>`; }
   if (L.j === 'mampu') {
     const m = S.m[L.id] ||= { s: L.s.awal, ubah: false };
     isi = `<div class="ts-judul"><p class="ts-nama">${L.nama} · soal ${L.ke} dari ${MAMPU[L.b][2].length}</p><button type="button" class="ts-ulang" data-a="ulang" hidden>Atur ulang</button></div><h1>${tanya(L.s.tanya)}</h1>${perintah(L.s.cara)}<div class="ts-alat"></div><div class="ts-aksi ts-lekat"><p class="ts-pesan" role="status"></p><button type="button" class="ts-tipis" data-a="entah">Belum tahu</button><button type="button" class="ts-utama" data-a="kirim">${S.i === LANGKAH.length - 1 ? 'Lihat hasil' : 'Lanjut'}</button></div>`;
   }
-  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}${L.j === 'buka' && !L.jeda && !L.lompat && (!L.video || L.video === 'suka') ? ' ts-j-muat' : ''}">${isi}</div>`;
+  akar.innerHTML = atas + `<div class="ts-kartu ts-j-${L.j}${L.j === 'buka' && !L.jeda && !L.lompat && (!L.video || L.video === 'suka') ? ' ts-j-muat' : ''}${L.awal ? ' ts-j-awal' : ''}">${isi}</div>`;
   if (L.j === 'mampu') alat(L);
   putar(akar.querySelector('video[data-putar]'));
 }

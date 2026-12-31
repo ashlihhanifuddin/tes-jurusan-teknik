@@ -106,3 +106,22 @@ body:has(.ts-j-suka, .ts-j-gaya, .ts-j-muat) > main > :has(> #tes) { flex: 1; mi
   #tes .ts-j-muat .ts-video > video { flex: 0 1 auto; min-height: 0; width: auto; max-width: 100%; aspect-ratio: 1; align-self: center; }
   #tes .ts-j-muat .ts-video .ts-nama { margin: 0 0 2px; } #tes .ts-j-muat .ts-video p { margin-bottom: 0; } #tes .ts-j-muat .ts-video .ts-aksi { margin-top: 10px; }
 }
+
+/* Halaman pembuka tes: gambar dan tulisan memenuhi layar */
+body:has(.ts-j-awal) > main { width: 100%; max-width: 1880px; margin-inline: auto; }
+body:has(.ts-j-awal) > main :has(> #tes), #tes:has(.ts-j-awal) { max-width: none; }
+#tes .ts-j-awal { flex: 1 1 auto; padding: clamp(12px, 1.6vw, 24px); }
+#tes .ts-j-awal .ts-buka { flex: 1 1 auto; display: grid; grid-template-columns: min(63%, calc((100dvh - 164px) * 1.444)) minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); align-items: center; }
+#tes .ts-j-awal .ts-buka > .pj-vis { width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto !important; border-radius: 18px; }
+#tes .ts-j-awal h1 { font-size: clamp(2.3rem, min(6vw, 12.5vh), 7rem); line-height: 1; }
+#tes .ts-j-awal .ts-buka p { font-size: clamp(1.1rem, min(1.9vw, 3.4vh), 1.75rem); line-height: 1.5; max-width: 26em; }
+#tes .ts-j-awal .ts-utama { font-size: clamp(1.1rem, min(1.6vw, 3vh), 1.5rem); padding: .85em 1.7em; }
+@media (max-width: 680px), (orientation: portrait) {
+  #tes .ts-j-awal .ts-buka { display: flex; flex-direction: column; align-items: stretch; justify-content: space-evenly; gap: 14px; }
+  #tes .ts-j-awal .ts-buka > .pj-vis { flex: 1 1 0; height: auto; max-height: 104vw; }
+  #tes .ts-j-awal h1 { font-size: clamp(2.1rem, min(10.5vw, 7vh), 5rem); }
+  #tes .ts-j-awal .ts-buka p { font-size: clamp(1.05rem, min(4.8vw, 2.6vh), 1.7rem); max-width: none; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #tes .ts-j-awal .ts-buka { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } #tes .ts-j-awal h1 { font-size: 2.2rem; } #tes .ts-j-awal .ts-buka p { font-size: 1rem; } #tes .ts-j-awal .ts-aksi { margin-top: 10px; }
+}
