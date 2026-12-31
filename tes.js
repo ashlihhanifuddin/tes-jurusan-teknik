@@ -40,7 +40,7 @@ const JARI = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
 const perintah = c => { const [k, p] = c.split('|'); return `${k ? `<p class="ts-cara">${e(k)}</p>` : ''}<p class="ts-perintah">${JARI}<span>${e(p)}</span></p>`; };
 const SISI = ['Yang kiri', 'Lebih ke kiri', 'Sama saja', 'Lebih ke kanan', 'Yang kanan'];
 // Gambar kartu hasil: soal objek yang paling khas untuk tiap jurusan
-const KHAS = { mesin: 24, otomotif: 25, mekatronika: 24, dirgantara: 48, sipil: 30, industri: 50, arsitektur: 32, pwk: 47, lingkungan: 35, pengairan: 34, perkapalan: 36, kelautan: 37, elektro: 26, informatika: 28, komputer: 29, telekomunikasi: 27, biomedik: 44, fisika: 4, energi: 40, nuklir: 41, kimia: 43, perminyakan: 38, pertambangan: 38, geologi: 39, geofisika: 39, geomatika: 49, material: 42, pertanian: 45 };
+const KHAS = { mesin: 24, otomotif: 25, mekatronika: 24, dirgantara: 48, sipil: 30, industri: 50, arsitektur: 32, pwk: 47, lingkungan: 35, pengairan: 34, perkapalan: 36, kelautan: 37, elektro: 26, informatika: 28, komputer: 29, telekomunikasi: 27, biomedik: 44, fisika: 4, energi: 41, nuklir: 41, kimia: 43, perminyakan: 38, pertambangan: 38, geologi: 39, geofisika: 39, geomatika: 49, material: 42, pertanian: 45 };
 const PANAH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>';
 const NILAI = ['Tidak suka', 'Kurang suka', 'Biasa saja', 'Suka', 'Suka sekali'];
 const MUKA = [['#f3b3a8', 'M9 24q7-8 14 0'], ['#f6d3cb', 'M9 23q7-4 14 0'], ['#fff', 'M9 22h14'], ['#c9dafa', 'M9 21q7 5 14 0'], ['#9db8ee', 'M8 19q8 11 16 0z']];
