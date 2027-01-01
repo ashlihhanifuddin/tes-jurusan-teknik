@@ -36,6 +36,8 @@ body .pj-vis .d3 { stroke: none; } .pj-vis .atas { fill: #fff; fill-opacity: 0.4
 .pj-vis .hijau { fill: #6cbd58; } .pj-vis .kayu { fill: #d39a5b; } .pj-vis .kulit { fill: #e9b48c; } .pj-vis .tua { fill: #3a5590; } #tes .pj-vis .tanah { fill: #d9ad74; }
 .pj-vis .bantaran { stroke: #d9ad74; stroke-linecap: butt; } .pj-vis .rumput-garis { stroke: #6cbd58; stroke-width: 5; stroke-linecap: butt; stroke-linejoin: miter; }
 .pj-vis .kilap { stroke: #fff; stroke-width: 3; opacity: 0.75; } #tes .pj-vis .selang-tepi { stroke: #2f62c4; } #tes .pj-vis .selang-isi { stroke: #8fb8ff; } #tes .pj-vis .sungai { stroke: #7cc6f7; }
+/* Kotak yang bisa diketuk diberi garis tepi supaya batasnya jelas, juga di atas latar putih */
+#tes .pj-vis .ts-ketuk:not(.on) > :is(rect, circle, path).isi2:not(.polos) { stroke: #1d3f8a; stroke-width: 1.6; } #tes .pj-vis .ts-ketuk > :is(.isi2, .sorot-isi) + .bibir { fill: #1d3f8a; }
 
 /* Hasil */
 #tes .ts-hasil > h1 { font: 700 clamp(2.2rem, 5.4vw, 3.8rem)/1.03 var(--judul); letter-spacing: -0.025em; }
